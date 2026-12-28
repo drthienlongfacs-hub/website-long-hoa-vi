@@ -14,6 +14,24 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets/vendor/photoswipe.css">
+    <link rel="stylesheet" href="b2b-ux.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Công ty TNHH MTV Long Hoa Vĩ",
+      "taxID": "3602508043",
+      "telephone": "+84385195501",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Biên Hòa",
+        "addressRegion": "Đồng Nai",
+        "addressCountry": "VN"
+      },
+      "description": "Nhà cung cấp thiết bị khoan đá chuyên dụng tại Việt Nam: búa khoan ngầm DTH, mũi khoan, cần khoan, đầu nối và máy khoan."
+    }
+    </script>
 </head>
 <body>
     <!-- ═══ TOP BAR ═══ -->
@@ -23,7 +41,6 @@
                 <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> Biên Hòa, Đồng Nai</span>
                 <span class="topbar-divider">|</span>
                 <span>MST: 3602508043</span>
-            </div>
             </div>
         </div>
     </div>
@@ -79,7 +96,12 @@
             <div class="nav-actions">
                 <button class="nav-search-btn" id="nav-search-btn" aria-label="Tìm kiếm"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></button>
                 <a href="tel:0385195501" class="nav-phone"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.11 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg><span>0385 195 501</span></a>
-                <button class="nav-cta" onclick="scrollTo('#contact')">Báo giá</button>
+                <button class="nav-rfq-btn" id="nav-rfq-btn" type="button" onclick="openRfqDrawer()" aria-label="Mở giỏ yêu cầu báo giá">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+                    <span class="nav-rfq-label">Giỏ báo giá</span>
+                    <span class="nav-rfq-count" id="nav-rfq-count">0</span>
+                </button>
+                <button class="nav-cta" onclick="scrollToSection('#contact')">Báo giá</button>
                 <button class="nav-toggle" id="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
             </div>
         </div>
@@ -226,6 +248,20 @@
                                 </select>
                             </div>
                             <div class="select-item" style="margin-top: 12px;">
+                                <label for="shank-filter">Chuẩn chuôi / Ren</label>
+                                <select id="shank-filter" onchange="applyFilters()">
+                                    <option value="all">Tất cả chuẩn chuôi</option>
+                                    <option value="CIR">CIR (áp thấp)</option>
+                                    <option value="DHD">DHD (DHD340–380)</option>
+                                    <option value="SD">SD (SD5–12)</option>
+                                    <option value="QL">QL (QL40–80)</option>
+                                    <option value="COP">COP / Mission</option>
+                                    <option value="BR">BR (áp trung)</option>
+                                    <option value="API">API REG / IF (Cần và Đầu nối)</option>
+                                    <option value="TAPER">Khoan côn / Ren hầm lò</option>
+                                </select>
+                            </div>
+                            <div class="select-item" style="margin-top: 12px;">
                                 <label>Ứng dụng thi công</label>
                                 <select id="app-filter" onchange="applyFilters()">
                                     <option value="all">Tất cả ứng dụng</option>
@@ -271,6 +307,7 @@
                     <div class="product-grid" id="product-grid">
                         <!-- Cards rendered by JS -->
                     </div>
+                    <div class="product-pagination" id="product-pagination"></div>
                 </main>
             </div>
         </div>
@@ -306,7 +343,7 @@
                         <button id="next-page" onclick="changeCatalogPage(1)">Trang sau →</button>
                     </div>
                     <div class="catalog-page-view">
-                        <img id="catalog-image" src="product_images/page_03.png" alt="Catalog kỹ thuật" loading="lazy">
+                        <img id="catalog-image" src="product_images/page_05.webp" alt="Catalog kỹ thuật" loading="lazy">
                     </div>
                 </div>
             </div>
@@ -319,8 +356,9 @@
             <div class="section-header">
                 <span class="section-tag">Bảng thông số</span>
                 <h2 class="section-title">Tra Cứu Kỹ Thuật Nhanh</h2>
-                <p class="section-desc">Tìm kiếm và so sánh thông số kỹ thuật chi tiết theo mã sản phẩm.</p>
+                <p class="section-desc">Ghép bộ đồng bộ búa - mũi - cần khoan và lọc nhanh thông số kỹ thuật theo mã sản phẩm.</p>
             </div>
+            <div class="compat-matcher" id="compat-matcher"></div>
             <div class="catalog-search-bar">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
                 <input type="text" id="spec-search" placeholder="Lọc bảng: nhập mã model hoặc thông số (vd: DHD350, 3½&quot; API)..." oninput="filterSpecTable()">
@@ -479,7 +517,49 @@
     </div>
     <button class="back-to-top" id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg></button>
 
+    <div class="compare-tray" id="compare-tray" aria-live="polite"></div>
+    <div class="modal-overlay" id="compare-modal">
+        <div class="modal-content compare-modal-content">
+            <button class="modal-close" onclick="closeCompareModal()">&times;</button>
+            <div class="modal-body" id="compare-modal-body"></div>
+        </div>
+    </div>
+
+    <div class="rfq-backdrop" id="rfq-backdrop" onclick="closeRfqDrawer()"></div>
+    <aside class="rfq-drawer" id="rfq-drawer" aria-label="Giỏ yêu cầu báo giá">
+        <div class="rfq-header">
+            <div>
+                <h3>Giỏ Yêu Cầu Báo Giá (RFQ)</h3>
+                <span class="rfq-subtitle" id="rfq-subtitle">0 mã vật tư đã chọn</span>
+            </div>
+            <button class="modal-close rfq-close" onclick="closeRfqDrawer()">&times;</button>
+        </div>
+        <div class="rfq-body" id="rfq-body"></div>
+        <div class="rfq-footer">
+            <div class="rfq-customer-fields">
+                <input type="text" id="rfq-cust-name" placeholder="Tên người liên hệ (tùy chọn)">
+                <input type="text" id="rfq-cust-company" placeholder="Tên công ty / mỏ / công trình (tùy chọn)">
+                <div class="rfq-field-row">
+                    <input type="tel" id="rfq-cust-phone" placeholder="Số điện thoại">
+                    <input type="text" id="rfq-cust-note" placeholder="Ghi chú giao hàng">
+                </div>
+            </div>
+            <button type="button" class="btn btn-primary btn-full" onclick="exportRfqPdf()">Xuất Phiếu Báo Giá (PDF)</button>
+            <div class="rfq-action-row">
+                <button type="button" class="btn rfq-btn-zalo" onclick="sendRfqToZalo()">Sao chép và Mở Zalo</button>
+                <button type="button" class="btn rfq-btn-form" onclick="fillRfqIntoForm()">Điền vào Form</button>
+            </div>
+        </div>
+    </aside>
+
+    <div class="lhv-toast" id="lhv-toast" role="status" aria-live="polite"></div>
+
+    <script src="assets/vendor/orama.min.js"></script>
+    <script src="assets/vendor/photoswipe.bundle.min.js"></script>
+    <script src="assets/vendor/jspdf.umd.min.js"></script>
+    <script src="assets/vendor/vn-font-vfs.js"></script>
     <script src="drill_bits_data.js"></script>
     <script src="script.js"></script>
+    <script src="b2b-ux.js"></script>
 </body>
 </html>

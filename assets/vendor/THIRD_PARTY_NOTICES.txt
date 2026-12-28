@@ -1,0 +1,5 @@
+Third-party open-source packages vendored in assets/vendor/:
+- @orama/orama v3.1.18 (Apache-2.0) — https://github.com/oramasearch/orama
+- photoswipe v5.4.4 (MIT) — https://github.com/dimsemenov/PhotoSwipe
+- jspdf v4.2.1 (MIT) — https://github.com/parallax/jsPDF
+- Be Vietnam Pro Regular & Bold subset (SIL Open Font License 1.1) — https://github.com/google/fonts
